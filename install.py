@@ -6,7 +6,7 @@ import sys
 
 SOURCE = Path(__file__).resolve().parent / 'template'
 
-def install(dest, apply=False, ci=False):
+def install(dest, apply=False, ci=False, skip=()):
     dest = Path(dest).resolve(strict=True)
     top = subprocess.check_output(['git', '-C', str(dest), 'rev-parse', '--show-toplevel'],
                                   encoding='utf8').strip()
@@ -18,6 +18,8 @@ def install(dest, apply=False, ci=False):
             continue
         rel = src.relative_to(SOURCE)
         if '__pycache__' in rel.parts or (not ci and ('.github/workflows' in rel.as_posix() or rel.parts[0]=='team_ci')):
+            continue
+        if rel.as_posix() in skip:
             continue
         target = dest / rel
         for entry in (target, *target.parents):
