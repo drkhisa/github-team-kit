@@ -17,6 +17,19 @@ class Wizard(unittest.TestCase):
         self.output=out.__enter__()
         self.addCleanup(out.__exit__,None,None,None)
 
+    def test_github_access_handoff(self):
+        from chats import guide
+        message=guide('owner/new-project',1,2)
+        for part in ('https://github.com/settings/installations','ChatGPT Codex Connector',
+                     'Configure','Repository access','Only select repositories',
+                     'Select repositories','**owner/new-project**','Save',
+                     'All repositories','организации','404','HEAD','/pull/2'):
+            self.assertIn(part,message)
+        self.assertLess(message.index('Repository access'),message.index('Settings → Plugins'))
+        self.assertNotIn('settings/installations/',message)
+        self.assertNotIn('settings/installations',guide())
+        self.assertNotIn('Settings → Plugins',guide())
+
     def test_new(self):
         setup(self.p,'Первый проект','local')
         sha=git(self.p,'rev-parse','HEAD')

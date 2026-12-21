@@ -4,9 +4,18 @@ def guide(repo=None, issue=None, pr=None, branch="main"):
     rules=base+'/tree/'+branch+'/docs/team' if repo else 'приложенные файлы из docs/team'
     task=f'{base}/issues/{issue}' if issue else 'задачу, которую пришлёт владелец'
     change=f'{base}/pull/{pr}' if pr else 'следующий пакет изменений от владельца'
-    access=('В ChatGPT откройте настройки, найдите GitHub в приложениях или плагинах и дайте доступ к '
-            +repo+'. Если подключение уже есть, проверьте доступ именно к этому репозиторию.'
-            if repo else 'Пока проект локальный. Приложите в ChatGPT файлы PROJECT.md, AUDITOR.md, WORKFLOW.md и FORMS.md из docs/team. Перед следующей проверкой добавьте задачу, очищенный diff и результаты тестов.')
+    if repo:
+        access=f"""**GitHub уже подключён?** Для нового проекта проверьте доступ на стороне GitHub.
+
+1. Откройте [установленные приложения GitHub](https://github.com/settings/installations) → ChatGPT Codex Connector → Configure. Для проекта организации откройте её Settings → GitHub Apps → Configure. При нехватке прав обратитесь к администратору.
+2. В Repository access при выборе Only select repositories откройте Select repositories, добавьте **{repo}** и нажмите Save. Сохраните прежние репозитории. Если уже выбрано All repositories, ничего менять не нужно.
+
+**Впервые подключаете GitHub?** В ChatGPT откройте Settings → Plugins (или Apps) → GitHub, подтвердите вход и проверьте выбор проекта на GitHub.
+
+При 404 сверьте аккаунт и адрес проекта. Попросите аудитора повторно открыть ссылки и назвать HEAD, если есть PR. Доступ из локального Git не подтверждает доступ из ChatGPT."""
+    else:
+        access=('Пока проект локальный. Приложите в ChatGPT файлы PROJECT.md, AUDITOR.md, WORKFLOW.md и FORMS.md из docs/team. '
+                'Перед следующей проверкой добавьте задачу, очищенный diff и результаты тестов.')
     audit=(f'Ты независимый аудитор проекта {repo or "в приложенных материалах"}. '
            f'Изучи {rules}, особенно AUDITOR.md, PROJECT.md, WORKFLOW.md и FORMS.md. '
            f'Проверь {task} и {change}. Сначала сообщи, что видишь, укажи HEAD и доступность тестов. '
@@ -25,7 +34,9 @@ def guide(repo=None, issue=None, pr=None, branch="main"):
 
 ## 2. ChatGPT · Аудитор
 
-Нужен один отдельный чат ChatGPT. {access} Скопируйте в него сообщение ниже целиком.
+{access}
+
+Создайте один отдельный чат ChatGPT «Аудитор». Скопируйте в него сообщение ниже целиком.
 
 > {audit}
 

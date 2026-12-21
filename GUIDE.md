@@ -185,11 +185,17 @@ git ls-files AGENTS.md .agents/skills docs/team
 
 # Подключите ChatGPT
 
-## Отдельный чат с доступом к GitHub
+## GitHub уже подключён, но проект не виден
 
-В ChatGPT откройте Settings → Plugins → GitHub. Если интерфейс показывает Apps или «Приложения», найдите GitHub там. Подключите нужный аккаунт и выберите репозиторий. Для организации может потребоваться одобрение администратора. Откройте отдельный проект ChatGPT и добавьте текст AUDITOR.md в инструкции проекта или первым сообщением в отдельный чат. Затем используйте блок «Аудитор» из docs/team/START.md.
+Откройте [установленные приложения GitHub](https://github.com/settings/installations) → ChatGPT Codex Connector → Configure → Repository access. Если включено Only select repositories, откройте Select repositories, добавьте свой проект вместо примера OWNER/REPO и нажмите Save. Сохраните прежний выбор. Если уже выбрано All repositories, добавлять проект отдельно не нужно.
 
-Сначала проверьте доступ без записи. Укажите настоящие ссылки на Issue, PR и файл из базовой ветки.
+Для организации откройте её Settings → GitHub Apps → Configure. Если у вас нет нужных прав, обратитесь к администратору организации.
+
+## Первое подключение и проверка
+
+Только при первом подключении в ChatGPT откройте Settings → Plugins (или Apps) → GitHub и подтвердите вход в нужный аккаунт. Затем проверьте выбор проекта на GitHub.
+
+Откройте отдельный чат «Аудитор» и вставьте сообщение мастера или блок из docs/team/START.md. Передайте ссылки на Issue, PR и правила из базовой ветки. При ошибке 404 сверьте аккаунт, владельца и адрес проекта. Попросите аудитора повторно открыть PR и назвать полный HEAD. Успешный доступ через Git или Codex не подтверждает доступ из ChatGPT.
 
 > Открой эти ссылки через GitHub. Назови заголовок задачи, полный HEAD PR, один изменённый файл и критерий M1. Отдельно укажи, видны ли обсуждения и CI, можешь ли ты публиковать комментарии и менять метки. Пока ничего не меняй.
 
@@ -395,7 +401,7 @@ git merge-tree --write-tree origin/main FETCH_HEAD
 
 ## Нет доступа к GitHub
 
-Сверьте аккаунт, организацию, права плагина и gh auth status. Убедитесь, что владелец разрешил доступ приложению. В случае ошибки --slurp обновите GitHub CLI. Если недоступен только Actions, используйте --no-ci. Разрешения плагина ChatGPT и локального gh проверяются отдельно.
+Сверьте аккаунт, организацию, права плагина и gh auth status. Если новый проект не виден, проверьте Repository access на GitHub по разделу 06. В случае ошибки --slurp обновите GitHub CLI. Если недоступен только Actions, используйте --no-ci. Разрешения плагина ChatGPT и локального gh проверяются отдельно.
 
 ## Нет сигнала или сообщение не приходит
 
@@ -431,7 +437,7 @@ git merge-tree --write-tree origin/main FETCH_HEAD
 
 [Навыки проекта](https://developers.openai.com/codex/skills/) • [Команда codex queue](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-queue)
 
-[Подключение GitHub к ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)
+[Подключение GitHub к ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) • [Доступ приложения к репозиториям](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps)
 
 ## GitHub Actions и события
 
