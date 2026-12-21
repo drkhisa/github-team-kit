@@ -72,7 +72,7 @@ def scaffold(path, state):
         project_file.write_text('\n'.join(lines)+'\n',encoding='utf8')
     if not (docs/'CONNECT.md').exists():
         with (docs/'CONNECT.md').open('x',encoding='utf8') as out:
-            out.write(guide(repo,branch=state['base']))
+            out.write(guide(repo,branch=state['base'],pending_setup=not new))
     if skip:
         print('PRESERVED (compare before integration):', *sorted(skip))
     if ci:
@@ -219,7 +219,7 @@ def setup(path,project,mode,name=None):
             stop('Return to the original setup branch before resuming')
         if state.get('verified') or mode!='github':
             print('Already configured. No changes.')
-            print(guide(state.get('repo'),state.get('issue'),state.get('pr'),state['base']))
+            print(guide(state.get('repo'),state.get('issue'),state.get('pr'),state['base'],pending_setup=mode=='existing'))
             return
         if git(path,'status','--porcelain') or git(path,'rev-parse','main')!=state['main']:
             stop('Local checkout changed. Review before continuing.')
@@ -256,7 +256,7 @@ def setup(path,project,mode,name=None):
         print('Local handoff:',journal.parent/'CHATS.md')
         exercise(path,state,journal)
     else:
-        print(guide(state.get('repo'),branch=state['base']))
+        print(guide(state.get('repo'),branch=state['base'],pending_setup=mode=='existing'))
 
 
 if __name__=='__main__':

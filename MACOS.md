@@ -4,7 +4,7 @@
 
 ## Установка и вход
 
-Проверьте git --version и python3 --version. Если нет Git, выполните xcode-select --install и завершите установку в окне системы. Установите Python 3.11 или новее с python.org. Для GitHub CLI используйте cli.github.com. Если Homebrew уже установлен, подойдут команды ниже.
+Проверьте git --version и python3 --version. Если нет Git, выполните xcode-select --install и завершите установку в окне системы. Установите Python 3.11 или новее с python.org. Для GitHub CLI используйте cli.github.com. Первую команду выполните только при установленном Homebrew, если нужны Python и gh. После установки из других источников начните с проверки версии.
 
 ~~~
 brew install python gh
@@ -19,14 +19,15 @@ python3 -B -m unittest test_kit test_wizard
 
 ## Проект и чаты
 
-Откройте папку проекта в Codex и попросите выполнить BOOTSTRAP.md по ссылке на комплект. Если выполняете вручную, выберите одну команду ниже. Первая создаёт локальный проект, вторая добавляет комплект в чистую рабочую копию на новой ветке. Для приватного проекта на GitHub используйте режим github из BOOTSTRAP.md.
+Откройте папку проекта в Codex и попросите выполнить BOOTSTRAP.md по ссылке на комплект. Если выполняете вручную, выберите одну команду ниже. Первая создаёт локальный проект, вторая добавляет комплект в чистую рабочую копию на новой ветке. Для нового приватного проекта выполните только третью команду, подставив свободное имя вместо NAME.
 
 ~~~
 python3 wizard.py "$HOME/Demo" --mode local --project "Демо"
 python3 wizard.py "$HOME/Work/App" --mode existing --project "Сервис"
+python3 wizard.py "$HOME/Demo" --mode github --name NAME --project "Демо"
 ~~~
 
-В ChatGPT создайте один чат аудитора и вставьте текст, который покажет мастер. Для приёмника замените OWNER/REPO и LOGIN. Остановка через Control+C. Скрипты .cmd на Mac не нужны. Для очереди проверьте command -v codex и codex queue --help. Без поддержки --thread и --message используйте журнал.
+Для доступа ChatGPT к проекту см. раздел 06. Вставьте сообщение мастера в чат аудитора. Для приёмника замените OWNER/REPO и LOGIN. Остановка через Control+C. Скрипты .cmd на Mac не нужны. Для очереди проверьте command -v codex и codex queue --help. Без поддержки --thread и --message используйте журнал.
 
 ~~~
 python3 events.py OWNER/REPO --author LOGIN --watch

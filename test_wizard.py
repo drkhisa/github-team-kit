@@ -30,6 +30,14 @@ class Wizard(unittest.TestCase):
         self.assertNotIn('settings/installations',guide())
         self.assertNotIn('Settings → Plugins',guide())
 
+    def test_handoff_for_unmerged_rules_and_local_setup(self):
+        from chats import guide
+        pending=guide('owner/project',branch='trunk',pending_setup=True)
+        self.assertNotIn('/tree/trunk/docs/team',pending)
+        self.assertIn('Приложите согласованные',pending)
+        self.assertIn('без записи в GitHub',guide())
+        self.assertIn('/tree/main/docs/team',guide('owner/project',3,4))
+
     def test_new(self):
         setup(self.p,'Первый проект','local')
         sha=git(self.p,'rev-parse','HEAD')
