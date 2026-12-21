@@ -1,0 +1,4 @@
+interface:
+  display_name: "Разработчик"
+  short_description: "Реализовать одну Issue или исправить замечания аудитора"
+  default_prompt: "Используй $team-dev для задачи по указанной ссылке GitHub."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Координатор"
+  short_description: "Выбрать следующую Issue или восстановить ход этапа"
+  default_prompt: "Используй $team-lead для задачи по указанной ссылке GitHub."

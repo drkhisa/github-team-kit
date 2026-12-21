@@ -1,0 +1,4 @@
+interface:
+  display_name: "Независимый аудитор"
+  short_description: "Проверить чужой PR и вынести решение по точному SHA"
+  default_prompt: "Используй $team-audit для задачи по указанной ссылке GitHub."
